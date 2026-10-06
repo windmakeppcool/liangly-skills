@@ -55,7 +55,7 @@ def test_legacy_to_rc_rejects_bad_input():
 
 def test_board_and_tile_px():
     assert bg.board_px(9, 50) == 450
-    assert bg.tile_px(50, 6) == 38
+    assert bg.tile_px(50, 5) == 60
 
 
 # ---------- 棋盘定位与切格 ----------
@@ -76,19 +76,22 @@ def test_sample_board_is_450_square(sample_board):
 
 
 def test_extract_cells_yields_81_named_tiles(sample_board):
-    cells = bg.extract_cells(sample_board, 9, 50, 6)
+    cells = bg.extract_cells(sample_board, 9, 50, 5)
     assert len(cells) == 81
     assert set(cells) == {bg.cell_name(r, c) for r in range(9) for c in range(9)}
-    for tile in cells.values():
-        assert tile.shape == (38, 38, 3)
+    # 内圈格为 50+2*5=60 见方；边缘格越界裁剪，只要求不小于整格
+    assert cells[bg.cell_name(3, 3)].shape == (60, 60, 3)
+    for name, tile in cells.items():
+        h, w = tile.shape[:2]
+        assert 50 <= h <= 60 and 50 <= w <= 60, name
 
 
 def test_extract_cells_works_for_other_grid():
     # 9 格盘按 grid=9 cell_size=50 归一化后，用 grid=3 cell_size=150 切也是 9 块
     board = np.zeros((450, 450, 3), np.uint8)
-    cells = bg.extract_cells(board, 3, 150, 6)
+    cells = bg.extract_cells(board, 3, 150, 5)
     assert len(cells) == 9
-    assert cells[bg.cell_name(0, 0)].shape == (138, 138, 3)
+    assert cells[bg.cell_name(0, 0)].shape == (155, 155, 3)
 
 
 # ---------- pHash ----------

@@ -10,7 +10,9 @@ import numpy as np
 
 DEFAULT_GRID = 9
 DEFAULT_CELL_SIZE = 50
-DEFAULT_TILE_INSET = 6
+# 切格时格子区域向外扩展的像素数：把完整元素（树/椅/花等常占满整格）
+# 连同四周一圈背景一起收进模板，避免内缩把元素边缘裁掉。
+DEFAULT_TILE_EXPAND = 5
 
 # 棋盘定位参数（沿用 geometry.py 标定结论）
 MIN_CONTOUR_AREA = 10000
@@ -29,9 +31,9 @@ def board_px(grid: int, cell_size: int) -> int:
     return grid * cell_size
 
 
-def tile_px(cell_size: int, tile_inset: int) -> int:
-    """单格内容块边长（内缩后）"""
-    return cell_size - 2 * tile_inset
+def tile_px(cell_size: int, tile_expand: int) -> int:
+    """单格内容块边长（格子向外扩展后）"""
+    return cell_size + 2 * tile_expand
 
 
 # ==================== 坐标 ====================
@@ -183,17 +185,17 @@ def board_from_image(image_path, grid: int = DEFAULT_GRID,
 
 def extract_cells(board: np.ndarray, grid: int = DEFAULT_GRID,
                   cell_size: int = DEFAULT_CELL_SIZE,
-                  tile_inset: int = DEFAULT_TILE_INSET) -> dict[str, np.ndarray]:
+                  tile_expand: int = DEFAULT_TILE_EXPAND) -> dict[str, np.ndarray]:
     """按棋盘像素分割，返回 {格坐标: 内容块}，按 R1C1..R9C9 顺序。
 
-    内缩 tile_inset 像素以避开格子边框黑线（geometry.py 标定结论：内缩 2px 时
-    边框残留使同类草地色距最高到 122，内缩 6px 后同类中位降到 31）。
+    格子区域四周各向外扩 tile_expand 像素（会带上一点格线），让占满整格的
+    元素（树/椅/花/沙发）不被内缩裁边；越界的边缘格直接裁剪，不做补齐。
     """
+    side = grid * cell_size
     cells: dict[str, np.ndarray] = {}
     for r in range(grid):
         for c in range(grid):
-            y0, y1 = r * cell_size, (r + 1) * cell_size
-            x0, x1 = c * cell_size, (c + 1) * cell_size
-            cells[cell_name(r, c)] = board[
-                y0 + tile_inset:y1 - tile_inset, x0 + tile_inset:x1 - tile_inset]
+            y0, y1 = max(0, r * cell_size - tile_expand), min(side, (r + 1) * cell_size + tile_expand)
+            x0, x1 = max(0, c * cell_size - tile_expand), min(side, (c + 1) * cell_size + tile_expand)
+            cells[cell_name(r, c)] = board[y0:y1, x0:x1]
     return cells

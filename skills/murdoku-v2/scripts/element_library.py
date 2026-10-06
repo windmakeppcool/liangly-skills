@@ -15,7 +15,7 @@ import cv2
 import numpy as np
 
 from board_geometry import (
-    DEFAULT_CELL_SIZE, DEFAULT_GRID, DEFAULT_TILE_INSET,
+    DEFAULT_CELL_SIZE, DEFAULT_GRID, DEFAULT_TILE_EXPAND,
     compute_color_phash_str, parse_cell_name,
 )
 
@@ -24,7 +24,7 @@ ELEMENT_SCHEMA_VERSION = 2
 DEFAULT_CALIBRATION: dict = {
     "grid": DEFAULT_GRID,
     "cell_size": DEFAULT_CELL_SIZE,
-    "tile_inset": DEFAULT_TILE_INSET,
+    "tile_expand": DEFAULT_TILE_EXPAND,
     "color_penalty_weight": 0.5,
     "match_threshold": 0.6,
 }
@@ -91,7 +91,11 @@ class ElementLibrary:
 
     @property
     def calibration(self) -> dict:
-        return self.data.setdefault("calibration", dict(DEFAULT_CALIBRATION))
+        """标定参数；缺失字段一律用默认值补齐，旧库升级后不因少了新键崩溃"""
+        cal = self.data.setdefault("calibration", {})
+        for key, value in DEFAULT_CALIBRATION.items():
+            cal.setdefault(key, value)
+        return cal
 
     @property
     def reference_dir(self) -> Path:

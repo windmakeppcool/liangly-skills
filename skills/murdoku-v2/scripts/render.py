@@ -6,7 +6,7 @@
 import cv2
 import numpy as np
 
-from board_geometry import DEFAULT_CELL_SIZE, DEFAULT_GRID, DEFAULT_TILE_INSET, tile_px
+from board_geometry import DEFAULT_CELL_SIZE, DEFAULT_GRID, DEFAULT_TILE_EXPAND, tile_px
 
 # 元素编号配色，循环使用
 PALETTE: list[tuple[int, int, int]] = [
@@ -60,7 +60,7 @@ def render_annotated(board: np.ndarray, cell_records: list[dict],
 
 def render_unmatched(cells: dict[str, np.ndarray], unmatched: list[str],
                      cell_size: int = DEFAULT_CELL_SIZE,
-                     tile_inset: int = DEFAULT_TILE_INSET,
+                     tile_expand: int = DEFAULT_TILE_EXPAND,
                      scale: int = 4, per_row: int = 6,
                      max_tiles: int = 24) -> np.ndarray | None:
     """未识别格子拼接总览图：每格放大 scale 倍，上方白色标签带写格坐标。
@@ -72,7 +72,7 @@ def render_unmatched(cells: dict[str, np.ndarray], unmatched: list[str],
         return None
 
     shown = unmatched[:max_tiles]
-    big = tile_px(cell_size, tile_inset) * scale
+    big = tile_px(cell_size, tile_expand) * scale
     label_h = 22
     gap = 8
     rows = (len(shown) + per_row - 1) // per_row
