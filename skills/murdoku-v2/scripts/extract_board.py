@@ -49,12 +49,12 @@ def cmd_parse(args) -> int:
         print(f"❌ 无法读取图片: {args.image}")
         return 1
 
-    # 元素库先加载：它可能覆盖 grid / cell_size / tile_inset 默认值
+    # 元素库先加载：它可能覆盖 grid / cell_size / tile_expand 默认值
     library = ElementLibrary(args.elements or ELEMENTS_JSON_DEFAULT)
     library.load()
     grid = grid or library.calibration["grid"]
     cell_size = library.calibration["cell_size"]
-    tile_inset = library.calibration["tile_inset"]
+    tile_expand = library.calibration["tile_expand"]
     threshold = library.calibration["match_threshold"]
 
     rect = locate_board(img)
@@ -64,7 +64,7 @@ def cmd_parse(args) -> int:
         return 1
 
     board = warp_board(img, rect, grid, cell_size)
-    cells = extract_cells(board, grid, cell_size, tile_inset)
+    cells = extract_cells(board, grid, cell_size, tile_expand)
 
     cv2.imwrite(str(out_dir / "board.png"), board)
     for name, tile in cells.items():
@@ -95,7 +95,7 @@ def cmd_parse(args) -> int:
     annotated = render.render_annotated(board, cell_records, element_index, grid, cell_size)
     cv2.imwrite(str(out_dir / "annotated.png"), annotated)
 
-    montage = render.render_unmatched(cells, unmatched, cell_size, tile_inset)
+    montage = render.render_unmatched(cells, unmatched, cell_size, tile_expand)
     if montage is not None:
         cv2.imwrite(str(out_dir / "unmatched.png"), montage)
 
@@ -116,8 +116,8 @@ def cmd_parse(args) -> int:
         "generated_at": datetime.now().isoformat(timespec="seconds"),
         "board": {"grid": grid, "cell_size": cell_size,
                   "board_size": board_px(grid, cell_size),
-                  "tile_inset": tile_inset,
-                  "tile_size": tile_px(cell_size, tile_inset)},
+                  "tile_expand": tile_expand,
+                  "tile_size": tile_px(cell_size, tile_expand)},
         "corners": [[round(float(x), 1), round(float(y), 1)] for x, y in rect],
         "calibration_used": {"color_penalty_weight": library.calibration["color_penalty_weight"],
                              "match_threshold": threshold},
@@ -132,7 +132,7 @@ def cmd_parse(args) -> int:
 
     print(f"✅ 解析完成: {args.image}")
     print(f"   棋盘 -> {out_dir / 'board.png'} ({board_px(grid, cell_size)}x{board_px(grid, cell_size)})")
-    print(f"   格子 -> {tiles_dir}（{grid * grid} 个 {tile_px(cell_size, tile_inset)}x{tile_px(cell_size, tile_inset)} 像素块）")
+    print(f"   格子 -> {tiles_dir}（{grid * grid} 个 ~{tile_px(cell_size, tile_expand)}x{tile_px(cell_size, tile_expand)} 像素块，边缘格按棋盘裁剪）")
     print(f"   标注 -> {out_dir / 'annotated.png'}")
     if montage is not None:
         print(f"   未识别拼接图 -> {out_dir / 'unmatched.png'}（{len(unmatched)} 格）")
@@ -175,7 +175,7 @@ def cmd_add(args) -> int:
         return 1
     cells = extract_cells(warp_board(img, rect, grid, library.calibration["cell_size"]),
                           grid, library.calibration["cell_size"],
-                          library.calibration["tile_inset"])
+                          library.calibration["tile_expand"])
 
     aliases = [s.strip() for s in args.aliases.split(",") if s.strip()] \
         if args.aliases else None
@@ -257,7 +257,7 @@ def cmd_calibrate(args) -> int:
     library.load()
     grid = args.grid or library.calibration["grid"]
     cell_size = library.calibration["cell_size"]
-    tile_inset = library.calibration["tile_inset"]
+    tile_expand = library.calibration["tile_expand"]
 
     img = cv2.imread(str(args.image))
     if img is None:
@@ -267,7 +267,7 @@ def cmd_calibrate(args) -> int:
     if rect is None:
         print(f"❌ 未能在图像中定位到 {grid}x{grid} 棋盘: {args.image}")
         return 1
-    cells = extract_cells(warp_board(img, rect, grid, cell_size), grid, cell_size, tile_inset)
+    cells = extract_cells(warp_board(img, rect, grid, cell_size), grid, cell_size, tile_expand)
 
     template_cache, warnings = library.load_template_images()
     for w in warnings:

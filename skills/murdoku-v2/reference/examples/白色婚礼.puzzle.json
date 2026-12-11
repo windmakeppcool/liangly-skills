@@ -1,0 +1,664 @@
+{
+  "source_image": "91a19b52-9326-43d5-9f5a-7874d32672ab.jpeg",
+  "title": "白色婚礼",
+  "grid": 9,
+  "victim": "Vikram",
+  "global_clues": [
+    "祭坛上有一个男人和一个女人。"
+  ],
+  "suspects": [
+    {
+      "name": "Archer",
+      "gender": "M",
+      "clue": "在一张桌子旁边"
+    },
+    {
+      "name": "Brooke",
+      "gender": "F",
+      "clue": "在花旁边"
+    },
+    {
+      "name": "Crystal",
+      "gender": "F",
+      "clue": "在第五列"
+    },
+    {
+      "name": "Daisy",
+      "gender": "F",
+      "clue": "在门廊"
+    },
+    {
+      "name": "Ernie",
+      "gender": "M",
+      "clue": "在 Crystal 右上方"
+    },
+    {
+      "name": "Finn",
+      "gender": "M",
+      "clue": "在自己区域的一个角落里"
+    },
+    {
+      "name": "Giulia",
+      "gender": "F",
+      "clue": "和一个坐在树旁边的人坐在一起"
+    },
+    {
+      "name": "Harper",
+      "gender": "F",
+      "clue": "坐在一把椅子上"
+    },
+    {
+      "name": "Vikram",
+      "gender": "M",
+      "clue": "被害者，和另一具尸体在一起"
+    }
+  ],
+  "cells": {
+    "R1C1": {
+      "element": "草地",
+      "can_place": true,
+      "room_id": 1,
+      "room_name": "西院"
+    },
+    "R1C2": {
+      "element": "花丛草地",
+      "can_place": false,
+      "room_id": 1,
+      "room_name": "西院"
+    },
+    "R1C3": {
+      "element": "白格",
+      "can_place": true,
+      "room_id": 3,
+      "room_name": "小教堂"
+    },
+    "R1C4": {
+      "element": "粉房间",
+      "can_place": true,
+      "room_id": 2,
+      "room_name": "祭坛"
+    },
+    "R1C5": {
+      "element": "桌子",
+      "can_place": false,
+      "room_id": 2,
+      "room_name": "祭坛"
+    },
+    "R1C6": {
+      "element": "粉房间",
+      "can_place": true,
+      "room_id": 2,
+      "room_name": "祭坛"
+    },
+    "R1C7": {
+      "element": "白格",
+      "can_place": true,
+      "room_id": 3,
+      "room_name": "小教堂"
+    },
+    "R1C8": {
+      "element": "草地",
+      "can_place": true,
+      "room_id": 5,
+      "room_name": "东院"
+    },
+    "R1C9": {
+      "element": "树",
+      "can_place": false,
+      "room_id": 5,
+      "room_name": "东院"
+    },
+    "R2C1": {
+      "element": "树",
+      "can_place": false,
+      "room_id": 1,
+      "room_name": "西院"
+    },
+    "R2C2": {
+      "element": "草地",
+      "can_place": true,
+      "room_id": 1,
+      "room_name": "西院"
+    },
+    "R2C3": {
+      "element": "白格",
+      "can_place": true,
+      "room_id": 3,
+      "room_name": "小教堂"
+    },
+    "R2C4": {
+      "element": "粉房间",
+      "can_place": true,
+      "room_id": 2,
+      "room_name": "祭坛"
+    },
+    "R2C5": {
+      "element": "粉房间",
+      "can_place": true,
+      "room_id": 2,
+      "room_name": "祭坛"
+    },
+    "R2C6": {
+      "element": "粉房间",
+      "can_place": true,
+      "room_id": 2,
+      "room_name": "祭坛"
+    },
+    "R2C7": {
+      "element": "白格",
+      "can_place": true,
+      "room_id": 3,
+      "room_name": "小教堂"
+    },
+    "R2C8": {
+      "element": "草地",
+      "can_place": true,
+      "room_id": 5,
+      "room_name": "东院"
+    },
+    "R2C9": {
+      "element": "草地",
+      "can_place": true,
+      "room_id": 5,
+      "room_name": "东院"
+    },
+    "R3C1": {
+      "element": "草地",
+      "can_place": true,
+      "room_id": 1,
+      "room_name": "西院"
+    },
+    "R3C2": {
+      "element": "草地",
+      "can_place": true,
+      "room_id": 1,
+      "room_name": "西院"
+    },
+    "R3C3": {
+      "element": "白格",
+      "can_place": true,
+      "room_id": 3,
+      "room_name": "小教堂"
+    },
+    "R3C4": {
+      "element": "白格",
+      "can_place": true,
+      "room_id": 3,
+      "room_name": "小教堂"
+    },
+    "R3C5": {
+      "element": "粉地毯",
+      "can_place": true,
+      "room_id": 3,
+      "room_name": "小教堂"
+    },
+    "R3C6": {
+      "element": "花丛灰",
+      "can_place": false,
+      "room_id": 3,
+      "room_name": "小教堂"
+    },
+    "R3C7": {
+      "element": "白格",
+      "can_place": true,
+      "room_id": 3,
+      "room_name": "小教堂"
+    },
+    "R3C8": {
+      "element": "草地",
+      "can_place": true,
+      "room_id": 5,
+      "room_name": "东院"
+    },
+    "R3C9": {
+      "element": "草地",
+      "can_place": true,
+      "room_id": 5,
+      "room_name": "东院"
+    },
+    "R4C1": {
+      "element": "草地",
+      "can_place": true,
+      "room_id": 1,
+      "room_name": "西院"
+    },
+    "R4C2": {
+      "element": "草地",
+      "can_place": true,
+      "room_id": 1,
+      "room_name": "西院"
+    },
+    "R4C3": {
+      "element": "花丛灰",
+      "can_place": false,
+      "room_id": 3,
+      "room_name": "小教堂"
+    },
+    "R4C4": {
+      "element": "椅子",
+      "can_place": true,
+      "room_id": 3,
+      "room_name": "小教堂"
+    },
+    "R4C5": {
+      "element": "粉地毯",
+      "can_place": true,
+      "room_id": 3,
+      "room_name": "小教堂"
+    },
+    "R4C6": {
+      "element": "椅子",
+      "can_place": true,
+      "room_id": 3,
+      "room_name": "小教堂"
+    },
+    "R4C7": {
+      "element": "白格",
+      "can_place": true,
+      "room_id": 3,
+      "room_name": "小教堂"
+    },
+    "R4C8": {
+      "element": "草地",
+      "can_place": true,
+      "room_id": 5,
+      "room_name": "东院"
+    },
+    "R4C9": {
+      "element": "树",
+      "can_place": false,
+      "room_id": 5,
+      "room_name": "东院"
+    },
+    "R5C1": {
+      "element": "草地",
+      "can_place": true,
+      "room_id": 1,
+      "room_name": "西院"
+    },
+    "R5C2": {
+      "element": "草地",
+      "can_place": true,
+      "room_id": 1,
+      "room_name": "西院"
+    },
+    "R5C3": {
+      "element": "椅子",
+      "can_place": true,
+      "room_id": 3,
+      "room_name": "小教堂"
+    },
+    "R5C4": {
+      "element": "椅子",
+      "can_place": true,
+      "room_id": 3,
+      "room_name": "小教堂"
+    },
+    "R5C5": {
+      "element": "粉地毯",
+      "can_place": true,
+      "room_id": 3,
+      "room_name": "小教堂"
+    },
+    "R5C6": {
+      "element": "椅子",
+      "can_place": true,
+      "room_id": 3,
+      "room_name": "小教堂"
+    },
+    "R5C7": {
+      "element": "椅子",
+      "can_place": true,
+      "room_id": 3,
+      "room_name": "小教堂"
+    },
+    "R5C8": {
+      "element": "草地",
+      "can_place": true,
+      "room_id": 5,
+      "room_name": "东院"
+    },
+    "R5C9": {
+      "element": "桌子",
+      "can_place": false,
+      "room_id": 5,
+      "room_name": "东院"
+    },
+    "R6C1": {
+      "element": "花丛草地",
+      "can_place": false,
+      "room_id": 1,
+      "room_name": "西院"
+    },
+    "R6C2": {
+      "element": "草地",
+      "can_place": true,
+      "room_id": 1,
+      "room_name": "西院"
+    },
+    "R6C3": {
+      "element": "白格",
+      "can_place": true,
+      "room_id": 3,
+      "room_name": "小教堂"
+    },
+    "R6C4": {
+      "element": "白格",
+      "can_place": true,
+      "room_id": 3,
+      "room_name": "小教堂"
+    },
+    "R6C5": {
+      "element": "粉地毯",
+      "can_place": true,
+      "room_id": 3,
+      "room_name": "小教堂"
+    },
+    "R6C6": {
+      "element": "白格",
+      "can_place": true,
+      "room_id": 3,
+      "room_name": "小教堂"
+    },
+    "R6C7": {
+      "element": "白格",
+      "can_place": true,
+      "room_id": 3,
+      "room_name": "小教堂"
+    },
+    "R6C8": {
+      "element": "草地",
+      "can_place": true,
+      "room_id": 5,
+      "room_name": "东院"
+    },
+    "R6C9": {
+      "element": "草地",
+      "can_place": true,
+      "room_id": 5,
+      "room_name": "东院"
+    },
+    "R7C1": {
+      "element": "草地",
+      "can_place": true,
+      "room_id": 1,
+      "room_name": "西院"
+    },
+    "R7C2": {
+      "element": "草地",
+      "can_place": true,
+      "room_id": 1,
+      "room_name": "西院"
+    },
+    "R7C3": {
+      "element": "花丛灰",
+      "can_place": false,
+      "room_id": 3,
+      "room_name": "小教堂"
+    },
+    "R7C4": {
+      "element": "椅子",
+      "can_place": true,
+      "room_id": 3,
+      "room_name": "小教堂"
+    },
+    "R7C5": {
+      "element": "粉地毯",
+      "can_place": true,
+      "room_id": 3,
+      "room_name": "小教堂"
+    },
+    "R7C6": {
+      "element": "椅子",
+      "can_place": true,
+      "room_id": 3,
+      "room_name": "小教堂"
+    },
+    "R7C7": {
+      "element": "椅子",
+      "can_place": true,
+      "room_id": 3,
+      "room_name": "小教堂"
+    },
+    "R7C8": {
+      "element": "花丛草地",
+      "can_place": false,
+      "room_id": 5,
+      "room_name": "东院"
+    },
+    "R7C9": {
+      "element": "树",
+      "can_place": false,
+      "room_id": 5,
+      "room_name": "东院"
+    },
+    "R8C1": {
+      "element": "树",
+      "can_place": false,
+      "room_id": 1,
+      "room_name": "西院"
+    },
+    "R8C2": {
+      "element": "沙发",
+      "can_place": null,
+      "room_id": 1,
+      "room_name": "西院"
+    },
+    "R8C3": {
+      "element": "沙发",
+      "can_place": null,
+      "room_id": 1,
+      "room_name": "西院"
+    },
+    "R8C4": {
+      "element": "花丛灰",
+      "can_place": false,
+      "room_id": 4,
+      "room_name": "门廊"
+    },
+    "R8C5": {
+      "element": "蓝房白",
+      "can_place": true,
+      "room_id": 4,
+      "room_name": "门廊"
+    },
+    "R8C6": {
+      "element": "蓝房白",
+      "can_place": true,
+      "room_id": 4,
+      "room_name": "门廊"
+    },
+    "R8C7": {
+      "element": "花丛草地",
+      "can_place": false,
+      "room_id": 4,
+      "room_name": "门廊"
+    },
+    "R8C8": {
+      "element": "草地",
+      "can_place": true,
+      "room_id": 5,
+      "room_name": "东院"
+    },
+    "R8C9": {
+      "element": "草地",
+      "can_place": true,
+      "room_id": 5,
+      "room_name": "东院"
+    },
+    "R9C1": {
+      "element": "草地",
+      "can_place": true,
+      "room_id": 1,
+      "room_name": "西院"
+    },
+    "R9C2": {
+      "element": "草地",
+      "can_place": true,
+      "room_id": 1,
+      "room_name": "西院"
+    },
+    "R9C3": {
+      "element": "沙发",
+      "can_place": null,
+      "room_id": 1,
+      "room_name": "西院"
+    },
+    "R9C4": {
+      "element": "蓝房白",
+      "can_place": true,
+      "room_id": 4,
+      "room_name": "门廊"
+    },
+    "R9C5": {
+      "element": "蓝房白",
+      "can_place": true,
+      "room_id": 4,
+      "room_name": "门廊"
+    },
+    "R9C6": {
+      "element": "蓝房白",
+      "can_place": true,
+      "room_id": 4,
+      "room_name": "门廊"
+    },
+    "R9C7": {
+      "element": "草地",
+      "can_place": true,
+      "room_id": 5,
+      "room_name": "东院"
+    },
+    "R9C8": {
+      "element": "草地",
+      "can_place": true,
+      "room_id": 5,
+      "room_name": "东院"
+    },
+    "R9C9": {
+      "element": "草地",
+      "can_place": true,
+      "room_id": 5,
+      "room_name": "东院"
+    }
+  },
+  "rooms": {
+    "1": {
+      "name": "西院",
+      "cells": [
+        "R1C1",
+        "R1C2",
+        "R2C1",
+        "R2C2",
+        "R3C1",
+        "R3C2",
+        "R4C1",
+        "R4C2",
+        "R5C1",
+        "R5C2",
+        "R6C1",
+        "R6C2",
+        "R7C1",
+        "R7C2",
+        "R8C1",
+        "R8C2",
+        "R8C3",
+        "R9C1",
+        "R9C2",
+        "R9C3"
+      ]
+    },
+    "2": {
+      "name": "祭坛",
+      "cells": [
+        "R1C4",
+        "R1C5",
+        "R1C6",
+        "R2C4",
+        "R2C5",
+        "R2C6"
+      ]
+    },
+    "3": {
+      "name": "小教堂",
+      "cells": [
+        "R1C3",
+        "R1C7",
+        "R2C3",
+        "R2C7",
+        "R3C3",
+        "R3C4",
+        "R3C5",
+        "R3C6",
+        "R3C7",
+        "R4C3",
+        "R4C4",
+        "R4C5",
+        "R4C6",
+        "R4C7",
+        "R5C3",
+        "R5C4",
+        "R5C5",
+        "R5C6",
+        "R5C7",
+        "R6C3",
+        "R6C4",
+        "R6C5",
+        "R6C6",
+        "R6C7",
+        "R7C3",
+        "R7C4",
+        "R7C5",
+        "R7C6",
+        "R7C7"
+      ]
+    },
+    "4": {
+      "name": "门廊",
+      "cells": [
+        "R8C4",
+        "R8C5",
+        "R8C6",
+        "R8C7",
+        "R9C4",
+        "R9C5",
+        "R9C6"
+      ]
+    },
+    "5": {
+      "name": "东院",
+      "cells": [
+        "R1C8",
+        "R1C9",
+        "R2C8",
+        "R2C9",
+        "R3C8",
+        "R3C9",
+        "R4C8",
+        "R4C9",
+        "R5C8",
+        "R5C9",
+        "R6C8",
+        "R6C9",
+        "R7C8",
+        "R7C9",
+        "R8C8",
+        "R8C9",
+        "R9C7",
+        "R9C8",
+        "R9C9"
+      ]
+    }
+  },
+  "resolution_notes": [
+    "阶段1脚本模板匹配 81/81 格全部命中（confidence 1.00），element 取模板匹配结果。",
+    "人工确认（用户审校）：R8C2/R8C3/R9C3 归西院；元素库'沙发'类别实为凳子，库不改名，三格 element 按库值'沙发'(can_place=null)。",
+    "人工确认（用户审校）：R8C7 为花丛(花丛草地)、R9C7 为草地，与模板匹配一致。",
+    "can_place 依元素库：草地/白格/蓝房白/粉地毯/粉房间/椅子=可放；树/桌子/花丛(灰/草地)=不可放。",
+    "房间边界由多模态读图判定：C2/C3 边界 R1-R7 为贯穿粗黑线，第 8-9 行该边界消失（西院扩展至 C3，含两张桌子）；C7/C8 贯穿 R1-R8，第 9 行消失（R9C7 并入东院）。",
+    "中带顶部 C3/C4、C6/C7 粗线围出祭坛(R1-R2,C4-C6)；其底边 R2/R3 的 C5 段被粉地毯遮挡，按闭合处理（用户确认无误）。",
+    "祭坛下方粉地毯过道(R3C5-R7C5)与两侧白格同属小教堂——规则明确同一房间可有不同地面，不凭地面颜色切房间。",
+    "底部蓝格区(R8C4-C7,R9C4-C6)为门廊，与上方小教堂以 R7/R8 边界分隔（该边界多处被家具底边遮挡，但区域划分与用户确认一致）。",
+    "供词从左侧嫌疑人面板读取（多模态+OCR 交叉）；Finn/Giulia/Harper/Vikram 的措辞为最佳猜测，必要时以原图为准。",
+    "Vikram 的 clue『被害者，和另一具尸体在一起』即凶手判定线索：与其同房者仅 1 人时为凶手。"
+  ]
+}
