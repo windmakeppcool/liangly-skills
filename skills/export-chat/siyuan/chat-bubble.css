@@ -1,0 +1,62 @@
+/*
+ * 思源笔记 CSS 片段：左右对话气泡（配合 chat-bubble-converter.js）
+ *
+ * 用法：思源 → 设置 → 外观 → 代码片段 → CSS，粘贴本文件内容并启用。
+ * 原理：转换脚本给每条消息的引述块加了 custom-chat=user|ai 属性，这里按属性分左右。
+ *
+ * 这是起步样式，按主题微调即可：改宽度改 max-width，改配色改 background-color，
+ * 改角色名改 ::before 的 content。
+ */
+
+/* 两种写法都覆盖：custom-chat（当前版本）与 data-custom-chat（旧版本曾用） */
+.protyle-wysiwyg .bq[custom-chat],
+.protyle-wysiwyg .bq[data-custom-chat] {
+    max-width: 78%;
+    margin: 12px 0;
+    padding: 10px 14px;
+    border: none;
+    border-radius: 12px;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+}
+
+/* AI：靠左 */
+.protyle-wysiwyg .bq[custom-chat="ai"],
+.protyle-wysiwyg .bq[data-custom-chat="ai"] {
+    margin-right: auto;
+    background-color: var(--b3-theme-surface);
+}
+
+/* 用户：靠右 */
+.protyle-wysiwyg .bq[custom-chat="user"],
+.protyle-wysiwyg .bq[data-custom-chat="user"] {
+    margin-left: auto;
+    background-color: var(--b3-theme-primary-lightest);
+}
+
+/* 气泡顶部的角色名 */
+.protyle-wysiwyg .bq[custom-chat]::before,
+.protyle-wysiwyg .bq[data-custom-chat]::before {
+    display: block;
+    margin-bottom: 4px;
+    font-size: 12px;
+    line-height: 1.4;
+    color: var(--b3-theme-on-surface);
+    opacity: 0.6;
+}
+
+.protyle-wysiwyg .bq[custom-chat="ai"]::before,
+.protyle-wysiwyg .bq[data-custom-chat="ai"]::before {
+    content: "AI";
+}
+
+.protyle-wysiwyg .bq[custom-chat="user"]::before,
+.protyle-wysiwyg .bq[data-custom-chat="user"]::before {
+    content: "我";
+}
+
+/* 气泡里的代码块、表格不要撑破容器 */
+.protyle-wysiwyg .bq[custom-chat] .code-block,
+.protyle-wysiwyg .bq[custom-chat] .table {
+    max-width: 100%;
+    overflow-x: auto;
+}
